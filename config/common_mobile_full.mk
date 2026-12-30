@@ -3,8 +3,10 @@ $(call inherit-product, vendor/lineage/config/common_mobile.mk)
 
 PRODUCT_SIZE := full
 
+ifneq ($(WITH_GMS),true)
 # Include GoogleSansFlex font
 $(call inherit-product-if-exists, external/google-fonts/google-sans-flex/fonts.mk)
+endif
 
 # Apps
 PRODUCT_PACKAGES += \
@@ -30,10 +32,12 @@ PRODUCT_PACKAGES += \
     unrar \
     zstd
 
+ifneq ($(WITH_GMS),true)
 # Fonts
 PRODUCT_PACKAGES += \
     fonts_customization.xml \
     FontGoogleSansFlexOverlay
+endif
 
 # Include Lineage LatinIME dictionaries
 PRODUCT_PACKAGE_OVERLAYS += vendor/lineage/overlay/dictionaries
