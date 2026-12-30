@@ -275,6 +275,11 @@ PRODUCT_PACKAGE_OVERLAYS += \
     vendor/lineage/overlay/common \
     vendor/lineage/overlay/no-rro
 
+# Google's overlays provide these in GMS builds
+ifneq ($(WITH_GMS),true)
+PRODUCT_PACKAGE_OVERLAYS += vendor/lineage/overlay/vanilla
+endif
+
 PRODUCT_PACKAGES += \
     DocumentsUIOverlay \
     LineageFrameworksOverlay \
